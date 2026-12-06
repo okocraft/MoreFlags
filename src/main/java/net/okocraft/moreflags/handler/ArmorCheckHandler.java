@@ -18,8 +18,8 @@ import net.okocraft.moreflags.Main;
 import net.okocraft.moreflags.event.PlayerArmorDeniedEvent;
 import net.okocraft.moreflags.util.FlagUtil;
 import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
