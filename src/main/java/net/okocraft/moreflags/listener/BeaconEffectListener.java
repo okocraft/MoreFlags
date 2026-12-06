@@ -9,11 +9,12 @@ import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
 import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import java.util.Map;
 import net.okocraft.moreflags.CustomFlags;
 import net.okocraft.moreflags.util.FlagUtil;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+
+import java.util.Map;
 
 public class BeaconEffectListener implements Listener {
 

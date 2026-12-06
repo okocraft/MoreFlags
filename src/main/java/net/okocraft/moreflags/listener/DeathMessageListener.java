@@ -3,13 +3,8 @@ package net.okocraft.moreflags.listener;
 import com.sk89q.worldguard.LocalPlayer;
 import com.sk89q.worldguard.WorldGuard;
 import com.sk89q.worldguard.bukkit.WorldGuardPlugin;
-
 import com.sk89q.worldguard.protection.flags.StateFlag;
 import com.sk89q.worldguard.protection.regions.ProtectedRegion;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
 import net.kyori.adventure.text.Component;
 import net.okocraft.moreflags.CustomFlags;
 import net.okocraft.moreflags.Main;
@@ -25,6 +20,11 @@ import org.bukkit.event.player.PlayerStatisticIncrementEvent;
 import org.bukkit.metadata.FixedMetadataValue;
 import org.bukkit.metadata.MetadataValue;
 import org.bukkit.scoreboard.Team;
+
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Optional;
+import java.util.Set;
 
 public class DeathMessageListener implements Listener {
 
