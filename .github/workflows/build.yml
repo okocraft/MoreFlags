@@ -1,5 +1,10 @@
 name: Build
-on: [ push, pull_request ]
+on:
+  push:
+    branches: [ master ]
+    paths-ignore: [ 'e2e/**', 'TESTING.md' ]
+  pull_request:
+    paths-ignore: [ 'e2e/**', 'TESTING.md' ]
 
 jobs:
   build-java-25:
