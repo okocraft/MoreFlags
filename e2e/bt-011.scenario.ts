@@ -69,15 +69,11 @@ export default scenario({
         title: "Nobody outside the region is shown the death message",
         control: "inside",
         window: { ms: DELIVERY_MS, reason: "a message would be sent within the tick of the death" },
-        observe: async () => ({
-          outside: got[OUTSIDE],
-          outsideToo: got[OUTSIDE_TOO],
-          admin: got[ADMIN],
-        }),
-        expect: ({ outside, outsideToo, admin }) => ({
-          "the first player outside got nothing": outside?.length === 0,
-          "the second player outside got nothing": outsideToo?.length === 0,
-          "the plain player far away got nothing": admin?.length === 0,
+        observe: async () => readDeaths(env, READERS),
+        expect: (seen) => ({
+          "the first player outside got nothing": gotNone(seen, OUTSIDE),
+          "the second player outside got nothing": gotNone(seen, OUTSIDE_TOO),
+          "the plain player far away got nothing": gotNone(seen, ADMIN),
         }),
       });
     });

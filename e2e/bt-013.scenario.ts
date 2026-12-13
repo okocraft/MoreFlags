@@ -1,5 +1,6 @@
 import { scenario } from "@okocraft/paper-e2e";
 import {
+  COMMAND_ANSWER_MS,
   ADMIN,
   VILLAGE_AT,
   defineRegion,
@@ -19,7 +20,7 @@ const WAVE = "RaidSpawnWaveEvent";
 const OMEN_WINDOW_MS = 6_000;
 /** The omen runs 30 s of game time; at the raised tick rate that is a few seconds of real time. */
 const OMEN_RUN_MS = 30_000;
-const OMEN_WAIT_MS = 15_000;
+const OMEN_WAIT_MS = OMEN_WINDOW_MS;
 /** Game ticks per second while the omen runs out. */
 const FAST_TICKS = 300;
 const NORMAL_TICKS = 20;
@@ -44,16 +45,22 @@ export default scenario({
     const stand = async () => env.teleport(PLAYER, x, y, z);
     /** Gives the player Bad Omen in the village and waits for it to turn into Raid Omen. */
     const omenAfterBad = async () => {
-      await env.server.run(`minecraft:effect clear ${PLAYER}`, 2_000);
-      await env.server.run(`minecraft:effect give ${PLAYER} minecraft:bad_omen 100 0`, 2_000);
+      await env.server.run(`minecraft:effect clear ${PLAYER}`, COMMAND_ANSWER_MS);
+      await env.server.run(
+        `minecraft:effect give ${PLAYER} minecraft:bad_omen 100 0`,
+        COMMAND_ANSWER_MS,
+      );
       return env.waitUntil(async () => hasEffect(env, PLAYER, OMEN), OMEN_WAIT_MS);
     };
 
     await t.step("The region has raid deny and the player gets Bad Omen", async () => {
       await setFlag(env, "village", "raid", "deny");
-      await env.server.run(`minecraft:effect clear ${PLAYER}`, 2_000);
+      await env.server.run(`minecraft:effect clear ${PLAYER}`, COMMAND_ANSWER_MS);
       await stand();
-      await env.server.run(`minecraft:effect give ${PLAYER} minecraft:bad_omen 100 0`, 2_000);
+      await env.server.run(
+        `minecraft:effect give ${PLAYER} minecraft:bad_omen 100 0`,
+        COMMAND_ANSWER_MS,
+      );
       await env.act(async () => undefined);
       await t.checkAbsent({
         key: "omen-denied",

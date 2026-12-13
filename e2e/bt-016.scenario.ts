@@ -19,7 +19,7 @@ const TEXT = "hello";
 const OPEN_EDITOR = /open_sign/;
 /** A blank front line as the data command prints it (quotes differ by version). */
 const BLANK = /^'?"{2}'?$/;
-const EDITED = `"${TEXT}"`;
+const EDITED = new RegExp(`^'?"${TEXT}"'?$`);
 
 export default scenario({
   id: "BT-016",
@@ -46,9 +46,9 @@ export default scenario({
         until: () => bot.packets.length > 0,
       });
       const opened = bot.packets.length > 0;
-      await writeSign(bot, x + 1, FEET_Y, z, TEXT);
+      const wrote = await writeSign(bot, x + 1, FEET_Y, z, TEXT);
       await env.settle();
-      return { opened, line: await signLine(env, x + 1, FEET_Y, z) };
+      return { opened, wrote, line: await signLine(env, x + 1, FEET_Y, z) };
     };
 
     await t.step("The member edits a sign in the unflagged region", async () => {
@@ -59,7 +59,7 @@ export default scenario({
         observed: { ...seen },
         expect: {
           "the editor opened": seen.opened,
-          "the sign carries the text": seen.line === EDITED,
+          "the sign carries the text": EDITED.test(seen.line),
         },
       });
     });
@@ -90,7 +90,7 @@ export default scenario({
         observed: { ...seen },
         expect: {
           "the editor opened": seen.opened,
-          "the sign carries the text": seen.line === EDITED,
+          "the sign carries the text": EDITED.test(seen.line),
         },
       });
     });
@@ -104,7 +104,7 @@ export default scenario({
         observed: { ...seen },
         expect: {
           "the editor opened": seen.opened,
-          "the sign carries the text": seen.line === EDITED,
+          "the sign carries the text": EDITED.test(seen.line),
         },
       });
     });

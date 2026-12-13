@@ -1,5 +1,6 @@
 import { scenario } from "@okocraft/paper-e2e";
 import {
+  COMMAND_ANSWER_MS,
   readDeaths,
   ADMIN,
   DELIVERY_MS,
@@ -22,7 +23,7 @@ export default scenario({
   bots: [ADMIN, VICTIM, OTHER],
   async run(env, t) {
     await prepareArena(env);
-    await env.server.run("minecraft:gamerule show_death_messages true", 2_000);
+    await env.server.run("minecraft:gamerule show_death_messages true", COMMAND_ANSWER_MS);
     await placeAt(env, SPOTS);
     const shown = await killAndRead(env, VICTIM, READERS);
     t.check({
@@ -35,7 +36,7 @@ export default scenario({
         "the plain player far away got it once": gotOnce(shown, ADMIN),
       },
     });
-    await env.server.run("minecraft:gamerule show_death_messages false", 2_000);
+    await env.server.run("minecraft:gamerule show_death_messages false", COMMAND_ANSWER_MS);
     await placeAt(env, SPOTS);
     await killAndRead(env, VICTIM, READERS);
     await t.checkAbsent({

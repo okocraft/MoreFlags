@@ -1,5 +1,6 @@
 import { scenario } from "@okocraft/paper-e2e";
 import {
+  COMMAND_ANSWER_MS,
   ADMIN,
   VILLAGE_AT,
   defineRegion,
@@ -39,7 +40,10 @@ export default scenario({
     await env.listen("org.bukkit.event.raid.RaidTriggerEvent");
     const [x, y, z] = VILLAGE_AT;
     await env.teleport(PLAYER, x, y, z);
-    await env.server.run(`minecraft:effect give ${PLAYER} minecraft:bad_omen 100 0`, 2_000);
+    await env.server.run(
+      `minecraft:effect give ${PLAYER} minecraft:bad_omen 100 0`,
+      COMMAND_ANSWER_MS,
+    );
     const turned = await env.waitUntil(async () => hasEffect(env, PLAYER, OMEN), OMEN_WAIT_MS);
     t.check({
       key: "omen",

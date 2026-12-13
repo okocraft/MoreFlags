@@ -13,7 +13,7 @@ export const FEET_Y = -60;
 export const TRADE_PACKETS = /open_window|trade_list/;
 
 /** How long the server gets to answer a console command of this plugin's setup. */
-const COMMAND_ANSWER_MS = 2_000;
+export const COMMAND_ANSWER_MS = 2_000;
 
 /** How long LuckPerms gets to apply a permission to an online player. */
 const PERMISSION_TIMEOUT_MS = 10_000;
@@ -217,6 +217,8 @@ const PUSH_SPEED = 0.4;
 const RIDE_POLL_MS = 400;
 /** The longest a ride is followed (the cart needs about two seconds for the rails, a bounce about one more). */
 const RIDE_TIMEOUT_MS = 12_000;
+/** The cart must have moved this far east before a standstill counts as the end of the ride (a slow start is not an end). */
+const RIDE_MOVED_BLOCKS = 1;
 /** Samples in a row at the same x that mean the ride is over. */
 const RIDE_STILL_SAMPLES = 3;
 
@@ -245,7 +247,7 @@ export async function rideEast(
   await env.waitUntil(
     async () => {
       const now = await positionOf(env, name);
-      still = now.x === last.x ? still + 1 : 0;
+      still = now.x === last.x && maxX > startX + RIDE_MOVED_BLOCKS ? still + 1 : 0;
       maxX = Math.max(maxX, now.x);
       last = now;
       return still >= RIDE_STILL_SAMPLES;
@@ -331,7 +333,7 @@ export async function killAndRead(
   await env.act(async () => {
     await env.server.run(`minecraft:kill ${victim}`, COMMAND_ANSWER_MS);
   });
-  return Object.fromEntries(readers.map((name) => [name, deathMessages(env.bot(name))]));
+  return readDeaths(env, readers);
 }
 
 /** Vanilla's translation key of a death caused by `/kill`. */
@@ -412,12 +414,14 @@ export async function writeSign(
   y: number,
   z: number,
   text: string,
-): Promise<void> {
+): Promise<boolean> {
   const raw = bot.raw;
   const block = raw.blockAt(raw.entity.position.clone().set(x, y, z));
-  if (block !== null) {
-    await raw.updateSign(block, text);
+  if (block === null) {
+    return false;
   }
+  await raw.updateSign(block, text);
+  return true;
 }
 
 /** Puts an item (or `air`) in an armor slot (`head`, `chest`, `legs`, `feet`) of a player, as a server-side change. */

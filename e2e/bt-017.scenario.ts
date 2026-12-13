@@ -1,5 +1,6 @@
 import { scenario } from "@okocraft/paper-e2e";
 import {
+  COMMAND_ANSWER_MS,
   ADMIN,
   DELIVERY_MS,
   FEET_Y,
@@ -25,9 +26,12 @@ export default scenario({
       const from = [x - 8, FEET_Y, 12] as const;
       const to = [x + 8, FEET_Y + 5, 28] as const;
       await env.teleport(MEMBER, x, FEET_Y, 20);
-      await env.server.run(`minecraft:effect give ${MEMBER} minecraft:weaving 30 0`, 2_000);
+      await env.server.run(
+        `minecraft:effect give ${MEMBER} minecraft:weaving 30 0`,
+        COMMAND_ANSWER_MS,
+      );
       await env.act(async () => {
-        await env.server.run(`minecraft:kill ${MEMBER}`, 2_000);
+        await env.server.run(`minecraft:kill ${MEMBER}`, COMMAND_ANSWER_MS);
       });
       const cobwebs = await env.count("cobweb", from, to);
       await env.fill(from, to, "air");

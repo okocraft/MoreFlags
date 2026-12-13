@@ -1,6 +1,7 @@
 import { scenario } from "@okocraft/paper-e2e";
 import {
   readDeaths,
+  COMMAND_ANSWER_MS,
   ADMIN,
   DELIVERY_MS,
   defineRegion,
@@ -25,8 +26,6 @@ const SPOTS = {
   [STRANGER]: [15, 17],
   [OUTSIDE]: [60, 15],
 } as const;
-/** How long the console gets to answer a team command. */
-const TEAM_COMMAND_MS = 2_000;
 const READERS = [VICTIM, MATE, STRANGER, OUTSIDE, ADMIN] as const;
 
 export default scenario({
@@ -40,13 +39,13 @@ export default scenario({
     await defineRegion(env, "ra", [10, 10, 20, 20]);
     await setFlag(env, "ra", "isolate-death-message", "allow");
     for (const member of [VICTIM, MATE]) {
-      await env.server.run(`minecraft:team join reds ${member}`, TEAM_COMMAND_MS);
+      await env.server.run(`minecraft:team join reds ${member}`, COMMAND_ANSWER_MS);
     }
 
     const kill = async (option: string) => {
       await env.server.run(
         `minecraft:team modify reds deathMessageVisibility ${option}`,
-        TEAM_COMMAND_MS,
+        COMMAND_ANSWER_MS,
       );
       await placeAt(env, SPOTS);
       return killAndRead(env, VICTIM, READERS);

@@ -9,6 +9,7 @@ import {
   killAndRead,
   placeAt,
   prepareArena,
+  rg,
   setFlag,
 } from "./support.ts";
 
@@ -30,7 +31,7 @@ export default scenario({
     await prepareArena(env);
     await defineRegion(env, "outer", [10, 10, 30, 30]);
     await defineRegion(env, "inner", [20, 10, 30, 30]);
-    await env.server.run("rg setpriority -w world inner 5", 2_000);
+    await rg(env, "setpriority", "inner 5");
     await setFlag(env, "outer", "isolate-death-message", "allow");
     await setFlag(env, "inner", "isolate-death-message", "deny");
     await placeAt(env, SPOTS);

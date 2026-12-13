@@ -1,5 +1,6 @@
 import { scenario } from "@okocraft/paper-e2e";
 import {
+  COMMAND_ANSWER_MS,
   ADMIN,
   DELIVERY_MS,
   FEET_Y,
@@ -31,7 +32,7 @@ export default scenario({
 
     /** One round of eggs from the given spot; the chicks are removed afterwards. */
     const round = async (x: number) => {
-      await env.server.run("minecraft:kill @e[type=minecraft:chicken]", 2_000);
+      await env.server.run("minecraft:kill @e[type=minecraft:chicken]", COMMAND_ANSWER_MS);
       await env.teleport(THROWER, x, FEET_Y, 20);
       const mark = env.server.mark();
       await throwEggs(env, THROWER, EGGS);
@@ -39,7 +40,7 @@ export default scenario({
       return { landed, chicks: await chickens(env) };
     };
     const clearChicks = async () => {
-      await env.server.run("minecraft:kill @e[type=minecraft:chicken]", 2_000);
+      await env.server.run("minecraft:kill @e[type=minecraft:chicken]", COMMAND_ANSWER_MS);
     };
 
     await t.step("Eggs are thrown outside every region", async () => {

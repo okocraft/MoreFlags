@@ -27,13 +27,19 @@ export default scenario({
     await defineRegion(env, "gate", [60, 10, 70, 20]);
     await defineRegion(env, "bad", [80, 10, 90, 20]);
     await defineRegion(env, "far", [100, 10, 110, 20]);
+    const flagAnswers = [];
     for (const region of ["gate", "bad", "far"]) {
-      await setFlag(env, region, "armor-blacklist-head", "diamond_helmet");
+      flagAnswers.push(await setFlag(env, region, "armor-blacklist-head", "diamond_helmet"));
     }
-    await setFlag(env, "gate", "teleport-on-armor-denied", "0.5,-60,0.5");
-    await setFlag(env, "bad", "teleport-on-armor-denied", "1,2");
-    await setFlag(env, "bad", "message-on-armor-denied", MESSAGE);
-    await setFlag(env, "far", "teleport-on-armor-denied", "8,70,8,0,0,world_nether");
+    flagAnswers.push(await setFlag(env, "gate", "teleport-on-armor-denied", "0.5,-60,0.5"));
+    flagAnswers.push(await setFlag(env, "bad", "teleport-on-armor-denied", "1,2"));
+    flagAnswers.push(await setFlag(env, "bad", "message-on-armor-denied", MESSAGE));
+    flagAnswers.push(
+      await setFlag(env, "far", "teleport-on-armor-denied", "8,70,8,0,0,world_nether"),
+    );
+    const flagsSet = flagAnswers.every((answer) =>
+      answer.some((l) => l.includes("Region flag") && l.includes(" set on ")),
+    );
     const wearer = env.bot(WEARER);
 
     /** The player wears the item outside and enters the region at x. */
@@ -53,8 +59,9 @@ export default scenario({
       t.check({
         key: "teleported",
         title: "A listed helmet gets the player teleported to the position of the flag",
-        observed: { arrived, x: at.x, y: at.y, z: at.z, world: at.world },
+        observed: { flagsSet, arrived, x: at.x, y: at.y, z: at.z, world: at.world },
         expect: {
+          "all seven flags were set": flagsSet,
           "the player arrived near x 0.5 and z 0.5":
             arrived && Math.abs(at.x - 0.5) < NEAR && Math.abs(at.z - 0.5) < NEAR,
         },
@@ -84,7 +91,6 @@ export default scenario({
       async () => {
         await enter("diamond_helmet", 85);
         await env.settle();
-        const messages = wearer.received().messages;
         await t.checkAbsent({
           key: "malformed",
           title:
@@ -96,7 +102,7 @@ export default scenario({
           },
           observe: async () => ({
             ...(await positionOf(env, WEARER)),
-            told: messages.includes(MESSAGE),
+            told: wearer.received().messages.includes(MESSAGE),
           }),
           expect: ({ x, z, told }) => ({
             "the player was told that the item is denied": told,

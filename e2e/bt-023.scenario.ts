@@ -4,6 +4,7 @@ import {
   DELIVERY_MS,
   FEET_Y,
   defineRegion,
+  flagWasSet,
   positionOf,
   prepareArena,
   setFlag,
@@ -24,9 +25,11 @@ export default scenario({
     await defineRegion(env, "gate", [60, 10, 70, 20]);
     await defineRegion(env, "nowhere", [80, 10, 90, 20]);
     await defineRegion(env, "garbled", [100, 10, 110, 20]);
-    await setFlag(env, "gate", "teleport-to-spawn-on-entry", NETHER);
-    await setFlag(env, "nowhere", "teleport-to-spawn-on-entry", "minecraft:nowhere");
-    await setFlag(env, "garbled", "teleport-to-spawn-on-entry", "Not A Key!");
+    const flagsSet = [
+      await setFlag(env, "gate", "teleport-to-spawn-on-entry", NETHER),
+      await setFlag(env, "nowhere", "teleport-to-spawn-on-entry", "minecraft:nowhere"),
+      await setFlag(env, "garbled", "teleport-to-spawn-on-entry", "Not A Key!"),
+    ].map((answer) => flagWasSet(answer, "teleport-to-spawn-on-entry"));
 
     /** The traveller starts in the overworld outside the regions and enters one at x. */
     const enter = async (x: number) => {
@@ -43,8 +46,11 @@ export default scenario({
       t.check({
         key: "teleported",
         title: "Entering the region sends the player to the spawn point of the nether",
-        observed: { arrived, world: at.world, x: at.x, z: at.z },
-        expect: { "the player is in the nether": arrived },
+        observed: { flagsSet, arrived, world: at.world, x: at.x, z: at.z },
+        expect: {
+          "all three flags were set": flagsSet.every(Boolean),
+          "the player is in the nether": arrived,
+        },
       });
     });
 

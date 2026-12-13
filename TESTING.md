@@ -955,5 +955,5 @@ Update this file when:
 
 ## Environment notes
 
-- Every scenario starts a fresh server; the first run downloads Paper, LuckPerms, WorldGuard and WorldEdit (pinned by SHA-256).
+- Every scenario starts a fresh server; the first run downloads Paper, LuckPerms, WorldGuard and WorldEdit (WorldGuard and WorldEdit are pinned by SHA-256 in the config).
 - `BT-014` throws 100 eggs per round and needs about half a minute per round; `BT-013` needs about a minute.

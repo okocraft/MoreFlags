@@ -37,7 +37,10 @@ export default scenario({
       const ungrown = await env.matches(
         `minecraft:execute if block ${x + 1} ${FEET_Y} ${z} minecraft:${UNGROWN}`,
       );
-      return { grew: ungrown === 0 };
+      const wheat = await env.matches(
+        `minecraft:execute if block ${x + 1} ${FEET_Y} ${z} minecraft:wheat`,
+      );
+      return { grew: ungrown === 0 && wheat === 1 };
     };
 
     await t.step("The member applies bone meal in the unflagged region", async () => {
