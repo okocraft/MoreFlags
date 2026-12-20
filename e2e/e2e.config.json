@@ -1,0 +1,24 @@
+{
+  "paperE2e": "0.6.0",
+  "dependencies": [
+    "luckperms",
+    {
+      "url": "https://cdn.modrinth.com/data/1u6JkXh5/versions/YFnqiUlL/worldedit-bukkit-7.4.6.jar",
+      "sha256": "e0ce67d870ad1fef8a40dd9d7926360caf3bb44722438545d6b20b55f82a0c91"
+    },
+    {
+      "url": "https://cdn.modrinth.com/data/DKY9btbd/versions/fiHLM6oY/worldguard-bukkit-7.0.21.jar",
+      "sha256": "070223c535629f3f5d15f002388c1e3ae615a5f4ba051e7ccfb5d716540547a9"
+    }
+  ],
+  "minecraft": {
+    "fromCatalog": "../gradle/libs.versions.toml#paper"
+  },
+  "reset": [
+    "plugins/WorldGuard",
+    "plugins/WorldEdit",
+    "plugins/LuckPerms",
+    "ops.json",
+    "usercache.json"
+  ]
+}
